@@ -1,0 +1,20 @@
+from tensorflow.keras.models import load_model
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
+
+# Load the trained model
+model = load_model("keras_model.h5")
+
+# Prepare test dataset generator
+test_datagen = ImageDataGenerator(rescale=1./255)
+
+test_data = test_datagen.flow_from_directory(
+    "TestData",
+    target_size=(224, 224),  # Change if your model was trained on another size
+    batch_size=32,
+    class_mode='categorical',
+    shuffle=False
+)
+
+# Evaluate model on test dataset
+loss, accuracy = model.evaluate(test_data)
+print(f"Model Accuracy: {accuracy * 100:.2f}%")
